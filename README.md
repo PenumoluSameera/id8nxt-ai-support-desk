@@ -1,42 +1,172 @@
 # ID8NXT AI Support Desk
 
-A small customer-support triage prototype for Kelvin Home Appliances. The project uses Python's standard library and browser-native HTML, CSS, and JavaScript. It has no third-party dependencies, API keys, external AI calls, or email delivery.
+A customer-support triage and email-assistance prototype built for **Kelvin Home Appliances**. The project processes customer emails, identifies intent and urgency, matches service tickets, detects potential safety issues, redacts common sensitive information, and prepares response drafts for human review.
 
-## Requirements and setup
+Built using Python's standard library and browser-native HTML, CSS, and JavaScript. No third-party dependencies, external AI APIs, or automatic email delivery are used.
 
-- Python 3.10 or newer
-- Windows PowerShell
-- No package installation required
+## Project Overview
 
-Open PowerShell in the project directory (`D:\ID8NXT-AI-Support`). The actual processor requires the authorized `client-inbox.json` in the project root. That original assignment dataset is private, is intentionally excluded from Git, and must be obtained through the private assignment handoff. Do not add it to a public repository.
+The ID8NXT AI Support Desk demonstrates how customer-support workflows can be organized and assisted through structured processing and a local dashboard.
 
-The repository includes `tests/fixtures/client-inbox.example.json`, an entirely synthetic test fixture with no copied customer details or personal-looking values. It is used by automated tests only; it is not a fallback or replacement input for normal processing.
+The system helps support agents:
+- Review incoming customer emails.
+- Identify email intent and urgency.
+- Match exact service-ticket references.
+- Detect potentially related messages.
+- Identify cases requiring human review.
+- Flag safety-related cases for agent handoff.
+- Redact common sensitive information.
+- Prepare suggested responses for agent approval.
+
+## Dashboard Screenshots
+
+### 1. Dashboard Overview
+![Dashboard Overview](screenshots/Screenshot%202026-12-25%20181551.png)
+
+### 2. Customer Inbox
+![Customer Inbox](screenshots/Screenshot%202026-12-25%20181600.png)
+
+### 3. Safety Review Queue
+![Safety Review Queue](screenshots/Screenshot%202026-12-25%20181611.png)
+
+### 4. Processing Reports
+![Processing Reports](screenshots/Screenshot%202026-12-25%20181618.png)
+
+## Key Features
+
+### Email Processing
+- Processes customer email records from JSON.
+- Validates individual email and ticket records.
+- Classifies customer intent and urgency using deterministic rules.
+- Generates structured processing results.
+
+### Service Ticket Matching
+- Uses exact ticket-reference matching.
+- Identifies matched, ambiguous, missing, and absent ticket references.
+- Flags unassigned tickets for human review.
+
+### Safety and Human Review
+- Flags potentially safety-related cases.
+- Supports agent-only safety handoffs.
+- Requires agent approval for every response draft.
+- Does not automatically send emails or provide unapproved safety instructions.
+
+### Sensitive Information Handling
+- Uses pattern-based redaction for common phone numbers, email addresses, payment-card values, and government identifiers.
+- Applies additional redaction when dashboard API responses are generated.
+
+### Interactive Dashboard
+- Searchable and filterable customer inbox.
+- Email details and ticket information.
+- Review reasons and likely related-message groups.
+- Dedicated safety handoff queue.
+- Processing reports and validation information.
+- Browser-local draft editing and approval markers.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Processing engine | Python 3 |
+| Data format | JSON |
+| Dashboard structure | HTML |
+| Dashboard styling | CSS |
+| Dashboard interactions | JavaScript |
+| Local server | Python standard library HTTP server |
+| Automated testing | Python unittest |
+| Version control | Git and GitHub |
+
+No external packages or API keys are required.
 
 ## Architecture
 
 ```text
-client-inbox.json
-       │
-       ▼
-py -3 run.py  (validate, classify, exact-match tickets, redact, draft)
-       │
-       ▼
-output/results.json + output/summary.md + output/validation_report.json
-       │
-       ▼
-py -3 dashboard/server.py  (read-only localhost HTTP server)
-       │
-       ▼
-Browser dashboard  (search, review, edit drafts, local approval state)
+             PRIVATE ASSIGNMENT INPUT
+                 client-inbox.json
+                        |
+                        v
+                Python Processing
+                     run.py
+                        |
+          +-------------+-------------+
+          |             |             |
+          v             v             v
+      Validate      Classify      Match Tickets
+          |             |             |
+          +-------------+-------------+
+                        |
+                        v
+                 Redact and Draft
+                        |
+                        v
+                Generated Outputs
+          +-------------+-------------+
+          |             |             |
+          v             v             v
+       results.json  summary.md  validation_report.json
+          |
+          v
+       Dashboard Server
+    dashboard/server.py
+          |
+          v
+     Browser Dashboard
+          |
+          v
+   Search / Review / Edit Drafts
+          |
+          v
+     Local Approval State
 ```
 
-`run.py` is the processing engine. It reads the inbox and ticket export, retains valid email records, flags rejected records, and writes structured results. Classification is deterministic and rule-based. Ticket references are matched exactly; the engine does not use approximate matching.
+### Project Structure
 
-The dashboard server reads the generated JSON files and redacts string values again before returning its read-only API response. The browser displays the overview, searchable and filterable inbox, message details, ticket information, review reasons, likely related messages, safety handoffs, and processing reports. Sender details are shown as unavailable because the sample data has no sender field.
+```text
+ID8NXT-AI-Support/
+|
++-- dashboard/
+|   +-- server.py
+|   +-- index.html
+|   +-- styles.css
+|   +-- app.js
+|   +-- test_server.py
+|
++-- output/
+|   +-- results.json
+|   +-- summary.md
+|   +-- validation_report.json
+|
++-- screenshots/
+|
++-- tests/
+|   +-- fixtures/
+|       +-- client-inbox.example.json
+|
++-- run.py
++-- test_run.py
++-- README.md
++-- client-note.md
++-- .gitignore
+```
 
-Draft edits and approval markers are stored in the current browser's local storage. They are not written to the JSON output or shared across browsers. Editing an approved draft returns it to pending approval. Approval is an internal review marker only; it does not send or claim to send an email. Safety drafts are agent-only handoffs, not customer-ready responses.
+## Requirements and Setup
 
-## Run the processor
+- Python 3.10 or newer.
+- Windows PowerShell.
+- Git (optional, for repository management).
+- No package installation required.
+
+Open PowerShell in the project directory:
+
+```powershell
+cd D:\ID8NXT-AI-Support
+```
+
+The actual processor requires the authorized `client-inbox.json` file in the project root. The original assignment dataset is private and intentionally excluded from Git. Obtain it through the private assignment handoff. Do not add it to a public repository.
+
+The repository includes `tests/fixtures/client-inbox.example.json`, an entirely synthetic test fixture. It contains no copied customer details or personal-looking values. It is used by automated tests only and is not a replacement for the original assignment input.
+
+## Run the Processor
 
 From the project folder:
 
@@ -44,15 +174,25 @@ From the project folder:
 py -3 run.py
 ```
 
-The command writes:
+The command generates:
 
-- `output/results.json`: processed email records, classifications, ticket matches, related-message hints, review reasons, and suggested drafts.
-- `output/summary.md`: processing totals, intent counts, and review queue.
-- `output/validation_report.json`: accepted and rejected email/ticket counts and rejection indexes/reasons. Rejected raw records are not copied into this report.
+| File | Purpose |
+|---|---|
+| `output/results.json` | Processed emails, classifications, ticket matches, related-message hints, review reasons, and suggested drafts. |
+| `output/summary.md` | Processing totals, intent counts, and review queue. |
+| `output/validation_report.json` | Accepted and rejected email/ticket counts and rejection indexes/reasons. |
 
-Ticket reference status is `matched`, `ambiguous`, `not_found`, or `no_reference`. The sample output should contain 24 processed emails and 13 accepted tickets.
+Rejected raw records are not copied into the validation report.
 
-## Run the dashboard
+Ticket reference status can be:
+- `matched`
+- `ambiguous`
+- `not_found`
+- `no_reference`
+
+The original sample output contains 24 processed emails and 13 accepted tickets.
+
+## Run the Dashboard
 
 Run the processor first, then start the local dashboard server:
 
@@ -60,38 +200,104 @@ Run the processor first, then start the local dashboard server:
 py -3 dashboard/server.py
 ```
 
-Open [http://127.0.0.1:8765](http://127.0.0.1:8765). Stop the server with `Ctrl+C`. The server binds to localhost and exposes read-only data. It does not provide an email-sending endpoint. If `results.json` is missing or invalid, the dashboard shows an error with a processor hint. A missing or invalid separate validation report falls back to the embedded report when available; otherwise validation is shown as unavailable.
+Open the dashboard in your browser:
 
-## Run tests
+[http://127.0.0.1:8765](http://127.0.0.1:8765)
 
-Tests cover processor routing and ticket matching, safety handoff behavior, redaction, output generation, source immutability, malformed records, dashboard data loading, missing/invalid results, and API privacy. They use the sanitized fixture at `tests/fixtures/client-inbox.example.json`, so they run without the private original dataset:
+Stop the server using `Ctrl+C`.
+
+The server binds to localhost and exposes read-only data. It does not provide an email-sending endpoint.
+
+If `results.json` is missing or invalid, the dashboard displays an error with a processor hint. If the separate validation report is missing or invalid, the dashboard uses the embedded report when available; otherwise validation is shown as unavailable.
+
+## Run Automated Tests
+
+The automated tests cover:
+- Processor routing and ticket matching.
+- Safety handoff behavior.
+- Sensitive-data redaction.
+- Output generation.
+- Source-file immutability.
+- Malformed records.
+- Dashboard data loading.
+- Missing and invalid results.
+- API privacy behavior.
+
+Tests use the sanitized fixture at `tests/fixtures/client-inbox.example.json`, so they can run without the private original assignment dataset.
 
 ```powershell
 py -3 -B -m unittest -v
 ```
 
-The `-B` flag prevents Python from creating bytecode cache files during the run.
+The `-B` flag prevents Python from creating bytecode cache files during the test run.
 
-## Run the actual assignment input
+## Run the Actual Assignment Input
 
-After obtaining the authorized original dataset through the private handoff, place it at `D:\ID8NXT-AI-Support\client-inbox.json` (the project root), then run:
+After obtaining the authorized original dataset through the private handoff, place it here:
+
+```text
+D:\ID8NXT-AI-Support\client-inbox.json
+```
+
+Then execute:
 
 ```powershell
 py -3 run.py
 ```
 
-The processor continues to use only `client-inbox.json` by default. The sanitized fixture is not used by `run.py` and does not silently substitute for the original.
+The processor uses only `client-inbox.json` by default. The sanitized fixture is not used by `run.py` and does not silently replace the original input.
 
-## Review and safety
+## Review and Safety
 
-`review_reasons` can include `human_review`, `safety_escalation`, `urgent_safety`, `high_urgency`, `unassigned_ticket`, `ambiguous_ticket_id`, `ticket_not_found`, `ticket_reference_missing`, `multiple_ticket_references`, `sensitive_data`, `consequential_action`, `policy_lookup_needed`, `route_to_accounts`, and `route_out_of_support`.
+Possible `review_reasons` include:
 
-Every draft requires agent approval. `review_required` marks a special review route; `agent_approval_required` is true for every draft. Safety cases use `draft_status: "agent_handoff_only"`. When approved safety guidance is absent, the handoff gives no technical instructions or assurances.
+- `human_review`
+- `safety_escalation`
+- `urgent_safety`
+- `high_urgency`
+- `unassigned_ticket`
+- `ambiguous_ticket_id`
+- `ticket_not_found`
+- `ticket_reference_missing`
+- `multiple_ticket_references`
+- `sensitive_data`
+- `consequential_action`
+- `policy_lookup_needed`
+- `route_to_accounts`
+- `route_out_of_support`
 
-Related-email grouping is a heuristic based on a shared exact ticket ID. The dashboard calls these **likely related messages** because the sample has no thread or customer identifiers to confirm a conversation.
+Every draft requires agent approval. `review_required` marks a special review route, while `agent_approval_required` is true for every draft.
 
-## Privacy and limitations
+Safety cases use:
 
-The processor and dashboard use best-effort patterns for common phone numbers, email addresses, payment-card values, and government identifiers. Pattern-based redaction cannot guarantee detection of all sensitive information. No external model receives inbox data, but the supplied source file contains invented values that resemble personal identifiers; keep the sample within the intended private assignment context.
+```text
+draft_status: "agent_handoff_only"
+```
 
-The prototype has no live inbox or ticket integration, current ticket refresh, attachment inspection, shared review state, authentication, persistent audit log, or email delivery. Ticket data is a snapshot. Refunds, complaints, cancellations, safety cases, and uncertain records need human handling. Validate the rules against a larger representative sample before operational use.
+When approved safety guidance is absent, the handoff provides no technical instructions or assurances.
+
+Related-email grouping is a heuristic based on a shared exact ticket ID. These are described as **likely related messages**, because the sample does not contain thread or customer identifiers to confirm a conversation.
+
+## Privacy and Limitations
+
+The processor and dashboard use best-effort patterns to identify common phone numbers, email addresses, payment-card values, and government identifiers. Pattern-based redaction cannot guarantee detection of every sensitive value.
+
+Important limitations:
+
+- Classification and urgency detection are deterministic and rule-based, not powered by an AI model.
+- Redaction is pattern-based and cannot guarantee complete protection.
+- Draft edits and approval markers are stored in the current browser's local storage.
+- Approval is an internal review marker only; no email is sent.
+- Ticket data is a snapshot and is not refreshed from a live service system.
+- Related-message grouping is heuristic.
+- No live inbox or ticket integration is included.
+- No attachment inspection, authentication, shared review state, or persistent audit log is implemented.
+- Refunds, complaints, cancellations, safety cases, and uncertain records require human handling.
+
+The prototype is intended for demonstration and evaluation. Validate its rules against a larger representative dataset before operational use.
+
+## Project Status
+
+**Prototype completed:** processing engine, local dashboard, safety routing, sanitized automated tests, and GitHub documentation.
+
+This project demonstrates a structured customer-support workflow with human oversight and privacy-conscious handling. It does not claim autonomous AI decision-making or automated customer communication.

@@ -1,0 +1,98 @@
+{
+  "about": "Synthetic demonstration fixture for independent tests. No customer data is represented.",
+  "client_brief": {
+    "from": "Synthetic support operations team",
+    "received": "2026-01-15T08:00:00+00:00",
+    "message": "Example-only request to organize support messages and route uncertain cases for review."
+  },
+  "inbox": [
+    {
+      "id": "m01",
+      "received": "2026-01-15T08:05:00+00:00",
+      "subject": "Confirm the service visit",
+      "body": "Could you confirm the visit listed for request SR-70001?"
+    },
+    {
+      "id": "m02",
+      "received": "2026-01-15T08:17:00+00:00",
+      "subject": "Following up on service",
+      "body": "I am following up about the visit for SR-70001."
+    },
+    {
+      "id": "m03",
+      "received": "2026-01-15T08:29:00+00:00",
+      "subject": "Technician has not arrived",
+      "body": "The appointment is today between 10 and 1. Nobody has called. Please check SR-70002."
+    },
+    {
+      "id": "m04",
+      "received": "2026-01-15T08:41:00+00:00",
+      "subject": "Burning smell from an appliance",
+      "body": "The appliance produced a burning smell and stopped. Is it safe to restart?"
+    },
+    {
+      "id": "m05",
+      "received": "2026-01-15T09:02:00+00:00",
+      "subject": "Request status",
+      "body": "Could you check SR-7001 and share the status?"
+    },
+    {
+      "id": "m06",
+      "received": "2026-01-15T09:16:00+00:00",
+      "subject": "Service date needed",
+      "body": "When is the visit for SR-79999?"
+    },
+    {
+      "id": "m07",
+      "received": "2026-01-15T09:32:00+00:00",
+      "subject": "Technician overdue for SR-70003",
+      "body": "The technician was expected today between 9 and noon. Nobody has called. Please check SR-70003."
+    },
+    {
+      "id": "m08",
+      "received": "2026-01-15T09:45:00+00:00",
+      "subject": "Another update on the technician appointment",
+      "body": "I am checking again about the appointment for SR-70003."
+    },
+    {
+      "id": "m09",
+      "received": "2026-01-15T10:01:00+00:00",
+      "subject": "Part request status",
+      "body": "Could you provide an update on SR-70004?"
+    }
+  ],
+  "open_tickets_export": {
+    "exported_at": "2026-01-15T07:30:00+00:00",
+    "note": "Synthetic ticket rows for automated tests.",
+    "tickets": [
+      {
+        "ticket": "SR-70001",
+        "product": "Example washer",
+        "status": "scheduled",
+        "visit_date": "2026-01-16",
+        "slot": "09:00-12:00"
+      },
+      {
+        "ticket": "SR-70002",
+        "product": "Example cooler",
+        "status": "scheduled",
+        "visit_date": "2026-01-15",
+        "slot": "10:00-13:00"
+      },
+      {
+        "ticket": "SR-70003",
+        "product": "Example heater",
+        "status": "unassigned",
+        "visit_date": null,
+        "slot": null
+      },
+      {
+        "ticket": "SR-70004",
+        "product": "Example dishwasher",
+        "status": "awaiting_part",
+        "visit_date": null,
+        "slot": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ID8NXT Support Desk</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#overview" data-view-link="overview" aria-label="ID8NXT Support Desk overview">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">ID8NXT <small>SUPPORT DESK</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" type="button" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-item" type="button" data-view="inbox"><span class="nav-icon">✉</span>Inbox <span class="nav-count" id="nav-inbox-count">—</span></button>
+        <button class="nav-item" type="button" data-view="safety"><span class="nav-icon safety-icon">!</span>Safety queue <span class="nav-count danger-count" id="nav-safety-count">—</span></button>
+        <button class="nav-item" type="button" data-view="reports"><span class="nav-icon">▤</span>Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-card"><span class="local-dot"></span><span><b>Local review mode</b><small>Drafts stay in this browser</small></span></div>
+        <div class="profile"><div class="avatar">OP</div><div><b>Operations team</b><small>Kelvin Home Appliances</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span> ID8NXT</div>
+        <div class="breadcrumbs"><span>Customer operations</span><span class="crumb-sep">/</span><b id="breadcrumb-view">Overview</b></div>
+        <div class="topbar-right">
+          <label class="global-search"><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="Search inbox…" autocomplete="off" aria-label="Search inbox"><kbd>⌘ K</kbd></label>
+          <div class="snapshot-chip"><span class="status-dot"></span> Sample data</div>
+        </div>
+      </header>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <button class="mobile-nav-item active" type="button" data-view="overview">Overview</button>
+        <button class="mobile-nav-item" type="button" data-view="inbox">Inbox</button>
+        <button class="mobile-nav-item" type="button" data-view="safety">Safety</button>
+        <button class="mobile-nav-item" type="button" data-view="reports">Reports</button>
+      </nav>
+
+      <div id="loading-state" class="page-content loading-state"><div class="loader"></div><p>Loading processed inbox…</p></div>
+      <div id="error-state" class="page-content error-state" hidden><div class="error-symbol">!</div><h1>Inbox data unavailable</h1><p id="error-message">The processed output could not be loaded.</p><p class="muted">Run the inbox processor, then refresh this page.</p><button class="button primary" id="retry-load" type="button">Try again</button></div>
+
+      <div id="dashboard-content" hidden>
+        <section class="view-panel page-content" id="view-overview" data-panel="overview">
+          <div class="page-heading"><div><div class="eyebrow">OPERATIONS OVERVIEW</div><h1>Good day, team <span class="wave">✳</span></h1><p class="subheading">A clear view of the messages that need your attention.</p></div><button class="button subtle" type="button" data-view="inbox"><span>View inbox</span><span aria-hidden="true">↗</span></button></div>
+          <div class="stats-grid" id="stats-grid"></div>
+          <div class="overview-grid">
+            <section class="panel attention-panel"><div class="panel-heading"><div><div class="eyebrow">PRIORITY REVIEW</div><h2>Needs attention</h2></div><button class="text-button" type="button" data-view="inbox">Open inbox <span>→</span></button></div><div id="attention-list" class="attention-list"></div></section>
+            <section class="panel pulse-panel"><div class="panel-heading"><div><div class="eyebrow">INBOX SNAPSHOT</div><h2>At a glance</h2></div><span class="panel-icon">✧</span></div><div id="intent-breakdown" class="intent-breakdown"></div><div class="pulse-note"><span class="note-icon">i</span><span>Classification and ticket details reflect the supplied export snapshot. Verify current status before replying.</span></div></section>
+          </div>
+          <div class="approval-banner"><span class="banner-icon">✓</span><div><b>Review before responding</b><p>Drafts are suggestions only. Approving a draft here does not send an email.</p></div><button class="button outline" type="button" data-view="inbox">Review drafts</button></div>
+        </section>
+
+        <section class="view-panel page-content" id="view-inbox" data-panel="inbox" hidden>
+          <div class="page-heading compact-heading"><div><div class="eyebrow">CUSTOMER MESSAGES</div><h1>Inbox <span class="heading-count" id="inbox-heading-count">24</span></h1><p class="subheading">Search, triage and review suggested replies.</p></div><div class="heading-note"><span class="status-dot"></span> Read-only inbox data</div></div>
+          <div class="inbox-toolbar">
+            <label class="search-box"><span>⌕</span><input id="inbox-search" type="search" placeholder="Search subject, message, ticket…" autocomplete="off" aria-label="Search emails"></label>
+            <label class="select-wrap"><span class="sr-only">Filter by intent</span><select id="intent-filter"><option value="all">All intents</option></select></label>
+            <label class="select-wrap"><span class="sr-only">Filter by urgency</span><select id="urgency-filter"><option value="all">All urgency</option><option value="urgent">Urgent</option><option value="high">High</option><option value="normal">Normal</option><option value="low">Low</option></select></label>
+            <label class="select-wrap"><span class="sr-only">Filter by review state</span><select id="review-filter"><option value="all">All review states</option><option value="review">Flagged for review</option><option value="standard">Standard approval</option><option value="safety">Safety handoff</option></select></label>
+            <button id="clear-filters" type="button" class="text-button clear-button">Clear filters</button>
+          </div>
+          <div class="inbox-layout">
+            <section class="panel message-list-panel" aria-label="Email list"><div class="list-meta"><span id="visible-count">24 messages</span><span>Newest first</span></div><div id="email-list" class="email-list"></div><div id="empty-results" class="empty-state" hidden><div>⌕</div><b>No messages found</b><span>Try another search or filter.</span></div></section>
+            <section class="panel detail-panel" id="detail-panel" aria-label="Email details"><div id="email-detail"></div></section>
+          </div>
+        </section>
+
+        <section class="view-panel page-content" id="view-safety" data-panel="safety" hidden>
+          <div class="page-heading compact-heading"><div><div class="eyebrow danger-eyebrow">PRIORITY ROUTING</div><h1>Safety queue <span class="heading-count danger-pill" id="safety-heading-count">0</span></h1><p class="subheading">Safety cases are internal handoffs. No technical guidance is generated without approved source material.</p></div></div>
+          <div class="safety-notice"><span class="notice-symbol">!</span><div><b>Agent review required</b><p>These handoffs are not customer-ready replies and must not be sent as written.</p></div></div>
+          <div id="safety-list" class="safety-list"></div>
+          <div id="no-safety" class="panel empty-safety" hidden><span class="empty-check">✓</span><h2>No safety escalations in this sample</h2><p>Safety cases will appear here when detected.</p></div>
+        </section>
+
+        <section class="view-panel page-content" id="view-reports" data-panel="reports" hidden>
+          <div class="page-heading compact-heading"><div><div class="eyebrow">PROCESSING REPORT</div><h1>Reports</h1><p class="subheading">Batch coverage, routing totals and validation results.</p></div><span class="report-badge"><span class="status-dot"></span> Latest output</span></div>
+          <div id="report-stats" class="stats-grid report-stats"></div>
+          <div class="reports-grid"><section class="panel"><div class="panel-heading"><div><div class="eyebrow">VALIDATION</div><h2>Input record checks</h2></div><span id="validation-status" class="status-tag"></span></div><div id="validation-details" class="validation-details"></div></section><section class="panel"><div class="panel-heading"><div><div class="eyebrow">CLASSIFICATION</div><h2>Intent distribution</h2></div></div><div id="report-intents" class="intent-breakdown"></div></section></div>
+          <div class="privacy-footnote"><span>◈</span><p><b>Privacy note</b> The dashboard reads generated output and applies best-effort redaction again before serving data. Pattern-based redaction cannot guarantee detection of every sensitive value.</p></div>
+        </section>
+      </div>
+      <footer class="page-footer"><span>ID8NXT Support Desk</span><span>Prototype · local review only · no email delivery</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

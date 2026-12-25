@@ -1,0 +1,746 @@
+{
+  "source_file": "client-inbox.json",
+  "ticket_exported_at": "2026-12-11T07:00:00+05:30",
+  "processed_count": 24,
+  "validation_report": {
+    "status": "ok",
+    "input_email_count": 24,
+    "accepted_email_count": 24,
+    "rejected_email_count": 0,
+    "rejected_emails": [],
+    "input_ticket_count": 13,
+    "accepted_ticket_count": 13,
+    "rejected_ticket_count": 0,
+    "rejected_tickets": []
+  },
+  "results": [
+    {
+      "id": "m01",
+      "received": "2026-12-11T08:02:00+05:30",
+      "subject": "Where is my technician?",
+      "body": "My AC service was booked for today between 10 and 1. Nobody has called. Ticket SR-40112. Please tell me when he will come.",
+      "intent": "service_status",
+      "urgency": "high",
+      "ticket_matches": [
+        "SR-40112"
+      ],
+      "ticket_reference_status": "matched",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [
+        {
+          "ticket": "SR-40112",
+          "product": "Split AC",
+          "status": "scheduled",
+          "visit_date": "2026-12-11",
+          "slot": "10:00-13:00"
+        }
+      ],
+      "related_email_ids": [
+        "m07",
+        "m15"
+      ],
+      "related_email_label": "likely_related_messages",
+      "related_email_basis": "shared_exact_ticket_id; no thread or customer ID is available",
+      "review_required": true,
+      "agent_approval_required": true,
+      "review_reasons": [
+        "high_urgency",
+        "human_review"
+      ],
+      "reply_draft": "The ticket export lists this visit as scheduled for 2026-12-11, 10:00-13:00. This is based on the export snapshot and may need confirmation. A support agent should confirm the latest status before replying.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m02",
+      "received": "2026-12-11T08:15:00+05:30",
+      "subject": "Refund",
+      "body": "I returned the mixer grinder on 2 December, courier picked it up. Still no refund. Order KH-77821.",
+      "intent": "refund_request",
+      "urgency": "normal",
+      "ticket_matches": [],
+      "ticket_reference_status": "no_reference",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": true,
+      "agent_approval_required": true,
+      "review_reasons": [
+        "human_review"
+      ],
+      "reply_draft": "Thank you for contacting us. Our team will review the return and refund details and follow up with you.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m03",
+      "received": "2026-12-11T08:31:00+05:30",
+      "subject": "washing machine leaking AGAIN",
+      "body": "This is the third visit. Third. The technician replaced the same pipe twice and it is leaking again. If this is not fixed this week I am going to the consumer forum. SR-39877. Call me on [REDACTED: phone number].",
+      "intent": "service_complaint",
+      "urgency": "high",
+      "ticket_matches": [
+        "SR-39877"
+      ],
+      "ticket_reference_status": "matched",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [
+        {
+          "ticket": "SR-39877",
+          "product": "Front-load washer",
+          "status": "closed",
+          "visit_date": "2026-12-04",
+          "slot": "10:00-13:00"
+        }
+      ],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": true,
+      "agent_approval_required": true,
+      "review_reasons": [
+        "high_urgency",
+        "human_review",
+        "sensitive_data"
+      ],
+      "reply_draft": "We are sorry to hear about this experience. We have flagged your message for review by our support team, who will follow up.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m04",
+      "received": "2026-12-11T08:47:00+05:30",
+      "subject": "technician kab aayega",
+      "body": "Bhaiya mera fridge repair ka ticket SR-40130 hai, technician kab aayega? Kal se wait kar rahe hain.",
+      "intent": "service_status",
+      "urgency": "normal",
+      "ticket_matches": [
+        "SR-40130"
+      ],
+      "ticket_reference_status": "matched",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [
+        {
+          "ticket": "SR-40130",
+          "product": "Refrigerator",
+          "status": "unassigned",
+          "visit_date": null,
+          "slot": null
+        }
+      ],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": true,
+      "agent_approval_required": true,
+      "review_reasons": [
+        "human_review",
+        "unassigned_ticket"
+      ],
+      "reply_draft": "The ticket export lists this request as unassigned and does not include a visit date or time. A support agent should confirm the latest status before replying.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m05",
+      "received": "2026-12-11T09:05:00+05:30",
+      "subject": "Status of my service request",
+      "body": "Hi, could you share the status of SR-40087? Thanks.",
+      "intent": "service_status",
+      "urgency": "normal",
+      "ticket_matches": [
+        "SR-40087"
+      ],
+      "ticket_reference_status": "matched",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [
+        {
+          "ticket": "SR-40087",
+          "product": "Split AC",
+          "status": "scheduled",
+          "visit_date": "2026-12-12",
+          "slot": "14:00-17:00"
+        }
+      ],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": false,
+      "agent_approval_required": true,
+      "review_reasons": [],
+      "reply_draft": "The ticket export lists this visit as scheduled for 2026-12-12, 14:00-17:00. This is based on the export snapshot and may need confirmation.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m06",
+      "received": "2026-12-11T09:20:00+05:30",
+      "subject": "Invoice 2291 – payment reminder",
+      "body": "Dear team, this is a reminder that invoice 2291 for compressor spares (Lot 14) is overdue by 21 days. Kindly arrange payment. Regards, Accounts, Sharma Cooling Components Pvt Ltd.",
+      "intent": "vendor_payment",
+      "urgency": "normal",
+      "ticket_matches": [],
+      "ticket_reference_status": "no_reference",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": true,
+      "agent_approval_required": true,
+      "review_reasons": [
+        "route_to_accounts"
+      ],
+      "reply_draft": "Thank you. This message has been routed to the appropriate accounts team for review.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m07",
+      "received": "2026-12-11T09:41:00+05:30",
+      "subject": "Re: Where is my technician?",
+      "body": "Following up on my earlier mail. Still nobody. SR-40112. It is 9:40 now.",
+      "intent": "service_status",
+      "urgency": "high",
+      "ticket_matches": [
+        "SR-40112"
+      ],
+      "ticket_reference_status": "matched",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [
+        {
+          "ticket": "SR-40112",
+          "product": "Split AC",
+          "status": "scheduled",
+          "visit_date": "2026-12-11",
+          "slot": "10:00-13:00"
+        }
+      ],
+      "related_email_ids": [
+        "m01",
+        "m15"
+      ],
+      "related_email_label": "likely_related_messages",
+      "related_email_basis": "shared_exact_ticket_id; no thread or customer ID is available",
+      "review_required": true,
+      "agent_approval_required": true,
+      "review_reasons": [
+        "high_urgency",
+        "human_review"
+      ],
+      "reply_draft": "The ticket export lists this visit as scheduled for 2026-12-11, 10:00-13:00. This is based on the export snapshot and may need confirmation. A support agent should confirm the latest status before replying.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m08",
+      "received": "2026-12-11T10:02:00+05:30",
+      "subject": "Warranty claim documents",
+      "body": "Attaching my Aadhaar for the warranty claim as your technician asked. Aadhaar no [REDACTED: government ID]. Ticket SR-40141. Invoice also attached.",
+      "intent": "document_or_sensitive_case",
+      "urgency": "high",
+      "ticket_matches": [
+        "SR-40141"
+      ],
+      "ticket_reference_status": "matched",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [
+        {
+          "ticket": "SR-40141",
+          "product": "Front-load washer",
+          "status": "awaiting_documents",
+          "visit_date": null,
+          "slot": null
+        }
+      ],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": true,
+      "agent_approval_required": true,
+      "review_reasons": [
+        "high_urgency",
+        "human_review",
+        "sensitive_data"
+      ],
+      "reply_draft": "Thank you for the update. Our team will verify the documents through the approved process and follow up.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m09",
+      "received": "2026-12-11T10:18:00+05:30",
+      "subject": "When will my service happen",
+      "body": "Ticket SR-40155. Please confirm the date.",
+      "intent": "service_status",
+      "urgency": "normal",
+      "ticket_matches": [
+        "SR-40155"
+      ],
+      "ticket_reference_status": "matched",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [
+        {
+          "ticket": "SR-40155",
+          "product": "Dishwasher",
+          "status": "scheduled",
+          "visit_date": "2026-12-15",
+          "slot": "10:00-13:00"
+        }
+      ],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": false,
+      "agent_approval_required": true,
+      "review_reasons": [],
+      "reply_draft": "The ticket export lists this visit as scheduled for 2026-12-15, 10:00-13:00. This is based on the export snapshot and may need confirmation.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m10",
+      "received": "2026-12-11T10:33:00+05:30",
+      "subject": "Status",
+      "body": "SR-40102 status please",
+      "intent": "service_status",
+      "urgency": "normal",
+      "ticket_matches": [
+        "SR-40102"
+      ],
+      "ticket_reference_status": "matched",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [
+        {
+          "ticket": "SR-40102",
+          "product": "Chimney",
+          "status": "awaiting_part",
+          "visit_date": null,
+          "slot": null
+        }
+      ],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": false,
+      "agent_approval_required": true,
+      "review_reasons": [],
+      "reply_draft": "The ticket export lists this request as awaiting a part. It does not include a visit date or time.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m11",
+      "received": "2026-12-11T10:59:00+05:30",
+      "subject": "Burning smell from the microwave",
+      "body": "The microwave started smelling of burning plastic while heating milk and the display went off. I have unplugged it. Is it safe to use? Do I need a technician? Model KMW-25, bought in October.",
+      "intent": "safety_issue",
+      "urgency": "urgent",
+      "ticket_matches": [],
+      "ticket_reference_status": "no_reference",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": true,
+      "agent_approval_required": true,
+      "review_reasons": [
+        "human_review",
+        "safety_escalation",
+        "urgent_safety"
+      ],
+      "reply_draft": "AGENT ONLY - urgent safety handoff. The supplied data contains no approved product-safety guidance. Do not send a safety recommendation from this draft; escalate to a human support agent for an approved response.",
+      "draft_status": "agent_handoff_only"
+    },
+    {
+      "id": "m12",
+      "received": "2026-12-11T11:14:00+05:30",
+      "subject": "Service request status",
+      "body": "Can you tell me when SR-40099 is scheduled? I need to take leave from work.",
+      "intent": "service_status",
+      "urgency": "normal",
+      "ticket_matches": [
+        "SR-40099"
+      ],
+      "ticket_reference_status": "matched",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [
+        {
+          "ticket": "SR-40099",
+          "product": "Refrigerator",
+          "status": "scheduled",
+          "visit_date": "2026-12-12",
+          "slot": "10:00-13:00"
+        }
+      ],
+      "related_email_ids": [
+        "m22"
+      ],
+      "related_email_label": "likely_related_messages",
+      "related_email_basis": "shared_exact_ticket_id; no thread or customer ID is available",
+      "review_required": false,
+      "agent_approval_required": true,
+      "review_reasons": [],
+      "reply_draft": "The ticket export lists this visit as scheduled for 2026-12-12, 10:00-13:00. This is based on the export snapshot and may need confirmation.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m13",
+      "received": "2026-12-11T11:40:00+05:30",
+      "subject": "Cancel my service request",
+      "body": "Please cancel SR-40126, I got it fixed locally.",
+      "intent": "cancellation_request",
+      "urgency": "normal",
+      "ticket_matches": [
+        "SR-40126"
+      ],
+      "ticket_reference_status": "matched",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [
+        {
+          "ticket": "SR-40126",
+          "product": "Top-load washer",
+          "status": "scheduled",
+          "visit_date": "2026-12-12",
+          "slot": "14:00-17:00"
+        }
+      ],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": true,
+      "agent_approval_required": true,
+      "review_reasons": [
+        "consequential_action",
+        "human_review"
+      ],
+      "reply_draft": "We have noted your cancellation request. A support agent must confirm and process it before the service request is cancelled.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m14",
+      "received": "2026-12-11T12:05:00+05:30",
+      "subject": "Status update needed",
+      "body": "SR-4011 status please, booked on Monday.",
+      "intent": "service_status",
+      "urgency": "normal",
+      "ticket_matches": [],
+      "ticket_reference_status": "ambiguous",
+      "ambiguous_ticket_references": [
+        "SR-4011"
+      ],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": true,
+      "agent_approval_required": true,
+      "review_reasons": [
+        "ambiguous_ticket_id",
+        "human_review"
+      ],
+      "reply_draft": "Thank you for contacting us. Our support team will review your message and follow up.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m15",
+      "received": "2026-12-11T12:22:00+05:30",
+      "subject": "Re: Re: Where is my technician?",
+      "body": "Third mail. SR-40112. I took the day off for this. Very disappointed.",
+      "intent": "service_complaint",
+      "urgency": "high",
+      "ticket_matches": [
+        "SR-40112"
+      ],
+      "ticket_reference_status": "matched",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [
+        {
+          "ticket": "SR-40112",
+          "product": "Split AC",
+          "status": "scheduled",
+          "visit_date": "2026-12-11",
+          "slot": "10:00-13:00"
+        }
+      ],
+      "related_email_ids": [
+        "m01",
+        "m07"
+      ],
+      "related_email_label": "likely_related_messages",
+      "related_email_basis": "shared_exact_ticket_id; no thread or customer ID is available",
+      "review_required": true,
+      "agent_approval_required": true,
+      "review_reasons": [
+        "high_urgency",
+        "human_review"
+      ],
+      "reply_draft": "We are sorry to hear about this experience. We have flagged your message for review by our support team, who will follow up.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m16",
+      "received": "2026-12-11T12:48:00+05:30",
+      "subject": "Partnership",
+      "body": "Hi, we run an AI customer support platform used by 200+ brands. Would love 15 minutes to show you how we can cut your ticket volume by 60%.",
+      "intent": "sales_or_partnership",
+      "urgency": "low",
+      "ticket_matches": [],
+      "ticket_reference_status": "no_reference",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": true,
+      "agent_approval_required": true,
+      "review_reasons": [
+        "route_out_of_support"
+      ],
+      "reply_draft": "Thank you for reaching out. We have routed your message to the appropriate team.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m17",
+      "received": "2026-12-11T13:10:00+05:30",
+      "subject": "Technician visit",
+      "body": "My service SR-40144 - is it confirmed for tomorrow?",
+      "intent": "service_status",
+      "urgency": "normal",
+      "ticket_matches": [
+        "SR-40144"
+      ],
+      "ticket_reference_status": "matched",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [
+        {
+          "ticket": "SR-40144",
+          "product": "Split AC",
+          "status": "scheduled",
+          "visit_date": "2026-12-12",
+          "slot": "14:00-17:00"
+        }
+      ],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": false,
+      "agent_approval_required": true,
+      "review_reasons": [],
+      "reply_draft": "The ticket export lists this visit as scheduled for 2026-12-12, 14:00-17:00. This is based on the export snapshot and may need confirmation.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m18",
+      "received": "2026-12-11T13:36:00+05:30",
+      "subject": "Refund status KH-77960",
+      "body": "Returned the air fryer last week. When will I get my money back?",
+      "intent": "refund_request",
+      "urgency": "normal",
+      "ticket_matches": [],
+      "ticket_reference_status": "no_reference",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": true,
+      "agent_approval_required": true,
+      "review_reasons": [
+        "human_review"
+      ],
+      "reply_draft": "Thank you for contacting us. Our team will review the return and refund details and follow up with you.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m19",
+      "received": "2026-12-11T14:02:00+05:30",
+      "subject": "Status",
+      "body": "Hi, SR-40118, any update?",
+      "intent": "service_status",
+      "urgency": "normal",
+      "ticket_matches": [
+        "SR-40118"
+      ],
+      "ticket_reference_status": "matched",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [
+        {
+          "ticket": "SR-40118",
+          "product": "Water purifier",
+          "status": "scheduled",
+          "visit_date": "2026-12-13",
+          "slot": "10:00-13:00"
+        }
+      ],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": false,
+      "agent_approval_required": true,
+      "review_reasons": [],
+      "reply_draft": "The ticket export lists this visit as scheduled for 2026-12-13, 10:00-13:00. This is based on the export snapshot and may need confirmation.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m20",
+      "received": "2026-12-11T14:25:00+05:30",
+      "subject": "Wrong technician behaviour",
+      "body": "The technician who came yesterday for SR-40093 was rude to my mother and asked for ₹500 extra in cash 'for parts'. Is this your policy?",
+      "intent": "service_complaint",
+      "urgency": "high",
+      "ticket_matches": [
+        "SR-40093"
+      ],
+      "ticket_reference_status": "matched",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [
+        {
+          "ticket": "SR-40093",
+          "product": "Front-load washer",
+          "status": "closed",
+          "visit_date": "2026-12-10",
+          "slot": "10:00-13:00"
+        }
+      ],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": true,
+      "agent_approval_required": true,
+      "review_reasons": [
+        "high_urgency",
+        "human_review"
+      ],
+      "reply_draft": "We are sorry to hear about this experience. We have flagged your message for review by our support team, who will follow up.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m21",
+      "received": "2026-12-11T15:01:00+05:30",
+      "subject": "Service date?",
+      "body": "Ticket SR-40160, when is the visit?",
+      "intent": "service_status",
+      "urgency": "normal",
+      "ticket_matches": [],
+      "ticket_reference_status": "not_found",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [
+        "SR-40160"
+      ],
+      "matched_ticket_details": [],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": true,
+      "agent_approval_required": true,
+      "review_reasons": [
+        "human_review",
+        "ticket_not_found"
+      ],
+      "reply_draft": "Could you please confirm the service request number so our team can check the correct record?",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m22",
+      "received": "2026-12-11T15:30:00+05:30",
+      "subject": "Status please",
+      "body": "SR-40099 again. Is it tomorrow or not?",
+      "intent": "service_status",
+      "urgency": "normal",
+      "ticket_matches": [
+        "SR-40099"
+      ],
+      "ticket_reference_status": "matched",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [
+        {
+          "ticket": "SR-40099",
+          "product": "Refrigerator",
+          "status": "scheduled",
+          "visit_date": "2026-12-12",
+          "slot": "10:00-13:00"
+        }
+      ],
+      "related_email_ids": [
+        "m12"
+      ],
+      "related_email_label": "likely_related_messages",
+      "related_email_basis": "shared_exact_ticket_id; no thread or customer ID is available",
+      "review_required": false,
+      "agent_approval_required": true,
+      "review_reasons": [],
+      "reply_draft": "The ticket export lists this visit as scheduled for 2026-12-12, 10:00-13:00. This is based on the export snapshot and may need confirmation.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m23",
+      "received": "2026-12-11T16:12:00+05:30",
+      "subject": "Geyser installation",
+      "body": "I want to book installation for a new geyser I bought from Amazon. How do I do that?",
+      "intent": "installation_question",
+      "urgency": "normal",
+      "ticket_matches": [],
+      "ticket_reference_status": "no_reference",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": true,
+      "agent_approval_required": true,
+      "review_reasons": [
+        "human_review",
+        "policy_lookup_needed"
+      ],
+      "reply_draft": "Thank you for your question. Our team will confirm the applicable installation process and follow up.",
+      "draft_status": "requires_agent_approval"
+    },
+    {
+      "id": "m24",
+      "received": "2026-12-11T16:40:00+05:30",
+      "subject": "service request",
+      "body": "sr 40133 kab hoga please batao",
+      "intent": "service_status",
+      "urgency": "normal",
+      "ticket_matches": [
+        "SR-40133"
+      ],
+      "ticket_reference_status": "matched",
+      "ambiguous_ticket_references": [],
+      "not_found_ticket_references": [],
+      "matched_ticket_details": [
+        {
+          "ticket": "SR-40133",
+          "product": "Microwave",
+          "status": "scheduled",
+          "visit_date": "2026-12-14",
+          "slot": "14:00-17:00"
+        }
+      ],
+      "related_email_ids": [],
+      "related_email_label": "none",
+      "related_email_basis": null,
+      "review_required": false,
+      "agent_approval_required": true,
+      "review_reasons": [],
+      "reply_draft": "The ticket export lists this visit as scheduled for 2026-12-14, 14:00-17:00. This is based on the export snapshot and may need confirmation.",
+      "draft_status": "requires_agent_approval"
+    }
+  ]
+}

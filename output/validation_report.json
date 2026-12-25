@@ -1,0 +1,11 @@
+{
+  "status": "ok",
+  "input_email_count": 24,
+  "accepted_email_count": 24,
+  "rejected_email_count": 0,
+  "rejected_emails": [],
+  "input_ticket_count": 13,
+  "accepted_ticket_count": 13,
+  "rejected_ticket_count": 0,
+  "rejected_tickets": []
+}
